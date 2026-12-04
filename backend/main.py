@@ -25,21 +25,16 @@ app = FastAPI(
 # Allow the React development server to access the API
 app.add_middleware(
     CORSMiddleware,
-   allow_origins=[
-    "http://localhost:5173",
-    "http://127.0.0.1:5173",
-    "https://anshuman642.github.io",
-    "https://alert-iq-git-main-project-leader.vercel.app",
-],
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+        "https://anshuman642.github.io",
+        "https://alert-iq-git-main-project-leader.vercel.app",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
-
-# Register API routes
-app.include_router(router)
-
 
 # Locate the frontend directory
 frontend_dir = Path(__file__).resolve().parent.parent / "frontend"
