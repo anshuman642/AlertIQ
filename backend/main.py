@@ -36,6 +36,9 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# Register API routes
+app.include_router(router)
+
 # Locate the frontend directory
 frontend_dir = Path(__file__).resolve().parent.parent / "frontend"
 
